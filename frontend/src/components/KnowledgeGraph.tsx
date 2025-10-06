@@ -41,7 +41,7 @@ interface NodeProps {
   node: GraphNode;
   onHover: (node: GraphNode | null) => void;
   onClick: (node: GraphNode) => void;
-  onRightClick: (node: GraphNode, event: React.MouseEvent) => void;
+  onRightClick: (node: GraphNode, event: any) => void;
   isHovered: boolean;
 }
 
@@ -217,7 +217,7 @@ function GraphNodeComponent({ node, onHover, onClick, onRightClick, isHovered }:
         }}
         onClick={() => onClick(node)}
         onContextMenu={(event) => {
-          event.preventDefault();
+          event.nativeEvent.preventDefault();
           onRightClick(node, event);
         }}
     >
